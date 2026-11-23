@@ -1,4 +1,4 @@
-// claude-model-reset - https://github.com/norro/claude-model-reset
+// agent-model-reset - https://github.com/norro/agent-model-reset
 // Restores default model + per-model effort in ~/.claude/settings.json, so a
 // /model or /effort pick lasts one session instead of becoming the new default.
 // Run as a Claude Code hook (ConfigChange, SessionEnd, SessionStart "startup").

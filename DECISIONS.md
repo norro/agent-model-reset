@@ -2,9 +2,22 @@
 
 Newest first.
 
+## 2026-11-23 - Cover Claude Code and Codex in one repo
+
+The repo is named `agent-model-reset`. Claude Code gets a hook, and Codex gets
+a config snippet plus its VS Code behavior notes.
+
+**Why:** Both are coding agents with the same goal: defaults stay the
+defaults, and overrides stay temporary. Codex needs no reset code, because
+in-chat picks in its VS Code extension stay in that chat. It still needs the
+right config and one gotcha documented (a running extension keeps its old
+settings after a config edit).
+**Alternatives considered:** a Claude-only repo (the Codex half would have no
+home).
+
 ## 2026-11-23 - Publish as a small public GitHub repo
 
-Published as `norro/claude-model-reset` under MIT, as one script plus a README.
+Published as `norro/agent-model-reset` under MIT, as one script plus a README.
 No installer and no npm package.
 
 **Why:** Many users report the problem in Claude Code issues, but there's no

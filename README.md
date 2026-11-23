@@ -1,26 +1,31 @@
-# claude-model-reset - v0.1.0
+# agent-model-reset - v0.1.0
 
-Make Claude Code's `/model` and `/effort` picks last **one session**. Every new
-session starts on your defaults again.
+Your coding agent's default model and effort should stay the default. A switch
+for one hard task should last one session or chat, not silently become the new
+default.
 
-One dependency-free Node script plus three hook entries. Tested with Claude
-Code 2.1.326 and Node 26 on Windows 11.
+- **Claude Code:** needs a hook (below). `/model` and `/effort` otherwise
+  persist every pick globally.
+- **Codex (VS Code):** needs only the right config. In-chat picks are already
+  per chat.
 
-## Why
+Tested with Claude Code 2.1.326, the Codex VS Code extension and Node 26 on
+Windows 11.
+
+## Claude Code
+
+### Why
 
 `/model`, `/effort` and the VS Code model picker save your pick to
 `~/.claude/settings.json`. That makes it the default for every later session,
-including other projects and parallel windows. If you switch to a bigger model
-or higher effort for one hard task, it silently stays that way.
-
-The session-only options don't fully help: `/model`'s `s` key keeps the model
-for this session only but still writes effort globally
-([#86873](https://github.com/anthropics/claude-code/issues/86873)). Requests
-to make session scope the default were closed as not planned
+including other projects and parallel windows. The session-only options don't
+fully help: `/model`'s `s` key keeps the model for this session only but still
+writes effort globally ([#86873](https://github.com/anthropics/claude-code/issues/86873)).
+Requests to make session scope the default were closed as not planned
 ([#78654](https://github.com/anthropics/claude-code/issues/78654),
 [#63413](https://github.com/anthropics/claude-code/issues/63413)).
 
-## Install
+### Install
 
 1. Copy [reset-model-defaults.mjs](reset-model-defaults.mjs) to
    `~/.claude/hooks/` and set your `DEFAULTS` at the top of the file.
@@ -43,7 +48,7 @@ to make session scope the default were closed as not planned
 3. Check: run `/model`, pick something else, then look at `~/.claude/settings.json`.
    `model` and `modelSettings` should be back on your defaults.
 
-## How it behaves
+### How it behaves
 
 - **The current session keeps your pick.** It read its model at startup, and
   the reset only changes the file.
@@ -63,20 +68,34 @@ to make session scope the default were closed as not planned
   re-serialized with 2-space indentation. It writes only when something
   differs.
 
-## Codex
+## Codex (VS Code extension)
 
-Codex needs no equivalent hook. In the Codex VS Code extension, a model or
-effort change made in a chat after its first message stays in that chat. Fresh
-chats use `model` / `model_reasoning_effort` from `~/.codex/config.toml`.
+1. Set both keys at the top level of `~/.codex/config.toml` (or
+   `$CODEX_HOME/config.toml`):
+
+   ```toml
+   model = "gpt-6.2-sol"
+   model_reasoning_effort = "medium"
+   ```
+2. **A running extension may keep its old settings** after you edit the
+   file. If so, select the model and effort once in an empty composer (a new
+   chat with no messages yet). Fresh chats then use the defaults.
+3. **Temporary override:** change the model or effort in a chat after its
+   first message. The change stays in that chat, and fresh chats still open on
+   the config defaults.
+
+No hook is needed. After an in-chat switch, a fresh chat still opened on the
+config defaults.
 
 ## Expected lifetime
 
-This is a workaround. It becomes unnecessary once Claude Code offers a
-session-scoped `/model` and `/effort` that doesn't write to the user settings,
-or a setting to turn that persistence off. As of 2026-11, related requests are
-closed as not planned and [#86873](https://github.com/anthropics/claude-code/issues/86873)
+The Claude Code hook is a workaround. It becomes unnecessary once Claude Code
+offers a session-scoped `/model` and `/effort` that doesn't write to the user
+settings, or a setting to turn that persistence off. As of 2026-11, related
+requests are closed as not planned and [#86873](https://github.com/anthropics/claude-code/issues/86873)
 is still open. Check those before installing. Removal is two steps: delete the
-hook entries, then delete the script.
+hook entries, then delete the script. The Codex part is plain configuration
+and stays valid as long as those config keys exist.
 
 ## More
 
