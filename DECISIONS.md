@@ -1,0 +1,64 @@
+# Decisions
+
+Newest first.
+
+## 2026-11-23 - Publish as a small public GitHub repo
+
+Published as `norro/claude-model-reset` under MIT, as one script plus a README.
+No installer and no npm package.
+
+**Why:** Many users report the problem in Claude Code issues, but there's no
+published hook-based fix. Installing it is a copy and a settings merge, and an
+installer would add more code than the fix itself.
+**Alternatives considered:** a gist plus issue comments (cheaper, but harder
+to find and to version); an npm package (more maintenance than the script is
+worth).
+
+## 2026-11-23 - Defaults are a constant in the script
+
+`DEFAULTS` sits at the top of `reset-model-defaults.mjs`.
+
+**Why:** It's one place to edit, with no config file to find or parse. Claude
+Code's own settings can't hold it, because those are what get overwritten.
+
+## 2026-11-23 - Reset via three hooks: ConfigChange, SessionEnd, SessionStart "startup"
+
+ConfigChange does the main work. SessionEnd and SessionStart `startup` are
+fallbacks.
+
+**Why:** SessionEnd alone failed. VS Code sessions stay open for a long time,
+so a saved pick stayed in the file and the next session read it. ConfigChange
+fires right after `/model` or `/effort` saves, so the file is back on defaults
+before any other session starts. The SessionStart fallback catches changes
+made while hooks didn't run. The script writes only when something differs.
+So if ConfigChange fires again on the script's own write, the second run
+changes nothing and the loop ends.
+
+## 2026-11-23 - Reset per-model `modelSettings`, not top-level `effortLevel`
+
+The script restores `model` and the per-model `modelSettings.<id>.effortLevel`.
+
+**Why:** Current models read effort from `modelSettings` and ignore a
+top-level `effortLevel` in user settings. `/effort` and the model picker
+write `modelSettings`.
+
+## 2026-11-23 - Rejected: environment variables and managed settings
+
+**Why:**
+- `ANTHROPIC_MODEL` covers the model but not effort.
+- `CLAUDE_CODE_EFFORT_LEVEL` outranks `/effort`, so you can no longer change
+  effort within a session.
+- Managed settings need admin rights, and a top-level `effortLevel` there
+  applies to every model.
+
+The hook keeps in-session switching fully working.
+
+## 2026-11-23 - Known limitation: read-modify-write race
+
+The script reads `settings.json`, changes it and writes the whole file back.
+If another process writes to the file in the same moment (Claude Code itself,
+or another tool), its change can be lost. The window is a few milliseconds,
+and the script writes only when something differs. Claude Code's own
+save-as-default has the same race
+([#93742](https://github.com/anthropics/claude-code/issues/93742)). Not worth
+file locking.

@@ -1,0 +1,11 @@
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+
+*.env
+.env
+.env.*
+*.credentials.json
+*secret*
+*token*
