@@ -9,9 +9,12 @@ default.
 - **Codex (VS Code):** needs only the right config. In-chat picks are already
   per chat.
 
-Tested in VS Code on Windows 11 with the Claude Code extension 2.1.330, the
-Codex extension (`openai.chatgpt` 26.1117) and Node 26. Not tested in the
-Claude Code terminal CLI, which uses the same settings file and hooks.
+**Scope: VS Code only.** I built and tested this only with the Claude Code
+and Codex extensions for VS Code (Claude Code 2.1.330, Codex `openai.chatgpt`
+26.1117, Node 26, Windows 11). I have not tested the standalone clients: the
+Claude Code terminal CLI and desktop app, or the Codex CLI and app. The Claude
+Code CLI reads the same `settings.json` and hooks, so the hook should work
+there too, but that is unverified.
 
 ## Claude Code
 

@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-11-23 - Scope: Claude Code and Codex in VS Code
+
+The repo claims only what was developed and tested: both agents as VS Code
+extensions. The README marks standalone clients (CLIs, desktop apps) as
+untested.
+
+**Why:** All verification ran in VS Code. The ConfigChange hook exists
+because VS Code sessions stay open, and the Codex notes describe the
+extension's picker. Saying "works everywhere" would be a guess.
+
 ## 2026-11-23 - Cover Claude Code and Codex in one repo
 
 The repo is named `agent-model-reset`. Claude Code gets a hook, and Codex gets
