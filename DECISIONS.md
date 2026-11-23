@@ -2,6 +2,23 @@
 
 Newest first.
 
+## 2026-11-23 - Permission mode via settings, no hook
+
+Claude Code starts new conversations in the mode from the VS Code setting
+`claudeCode.initialPermissionMode`. Codex gets "Approve for me" as its config
+default (`approvals_reviewer = "auto_review"`). For Codex, the sticky
+dropdown pick is documented as a known limitation.
+
+**Why:** The Claude Code extension saves the last picked mode in its VS Code
+state, and the setting takes precedence over it, so one line of config is
+enough. The Codex extension saves every pick per host and prefers it over
+`config.toml`. That state lives in VS Code's extension storage, which a hook
+can't reliably edit while VS Code runs.
+**Alternatives considered:** `permissions.defaultMode` in
+`~/.claude/settings.json` alone (the extension's saved pick overrides it); a
+script that clears the Codex extension state (VS Code would overwrite it
+from memory).
+
 ## 2026-11-23 - Scope: Claude Code and Codex in VS Code
 
 The repo claims only what was developed and tested: both agents as VS Code
