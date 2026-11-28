@@ -4,9 +4,9 @@ Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
 silently become the new default.
 
-- **Claude Code:** model and effort need a hook (below). `/model` and
-  `/effort` otherwise persist every pick globally. The permission mode needs
-  one VS Code setting.
+- **Claude Code (VS Code):** the hook restores your defaults after model or
+  effort changes in the graphical chat panel. One VS Code setting controls
+  the starting permission mode.
 - **Codex (VS Code):** needs only the right config. Model and effort picks are
   already per chat. Permission-mode picks are not, and no config fixes that
   (see below).
@@ -14,22 +14,29 @@ silently become the new default.
 **Scope: VS Code only.** I built and tested this only with the Claude Code
 and Codex extensions for VS Code (Claude Code 2.1.330, Codex `openai.chatgpt`
 26.1117, Node 26, Windows 11). I have not tested the standalone clients: the
-Claude Code terminal CLI and desktop app, or the Codex CLI and app. The Claude
-Code CLI reads the same `settings.json` and hooks, so the hook should work
-there too, but that is unverified.
+Claude Code terminal CLI and desktop app, or the Codex CLI and app.
 
 ## Claude Code
 
 ### Why
 
-`/model`, `/effort` and the VS Code model picker save your pick to
-`~/.claude/settings.json`. That makes it the default for every later session,
-including other projects and parallel windows. The session-only options don't
-fully help: `/model`'s `s` key keeps the model for this session only but still
-writes effort globally ([#86873](https://github.com/anthropics/claude-code/issues/86873)).
-Requests to make session scope the default were closed as not planned
-([#78654](https://github.com/anthropics/claude-code/issues/78654),
-[#63413](https://github.com/anthropics/claude-code/issues/63413)).
+The graphical VS Code model picker saves model changes to
+`~/.claude/settings.json`. Anthropic's VS Code guide also says the Effort row
+saves the selected level as that model's default, with `max` applying only
+to the current session. Those saved defaults carry over to new chats,
+including in other projects.
+[Claude Code in VS Code](https://code.claude.com/docs/en/vs-code#use-the-prompt-box)
+
+In the terminal, Anthropic documents `s` in the `/model` picker and `/effort`
+slider for session-only changes.
+[Model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)
+
+The older report about `/model` saving effort despite `s` is still open.
+Requests for session scope by default or a flag for the typed command were
+closed as not planned.
+[#86873](https://github.com/anthropics/claude-code/issues/86873),
+[#78654](https://github.com/anthropics/claude-code/issues/78654),
+[#63413](https://github.com/anthropics/claude-code/issues/63413)
 
 ### Install
 
@@ -122,9 +129,10 @@ config defaults.
 
 The last three keys above make "Approve for me" the config default
 (`guardian_subagent` is an older alias of `auto_review`). But the extension
-saves any pick in the permissions dropdown, also one made mid-chat, and uses
-it for every later chat ahead of `config.toml`. There is no per-chat override
-and no setting to turn this off (tested with `openai.chatgpt` 26.1117).
+saves dropdown picks per host, including changes made mid-chat, and can use
+them ahead of `config.toml` for new chats. The dropdown has no session-only
+option. This was tested with `openai.chatgpt` 26.1117. The installed 26.1120
+extension still writes the host preference when you pick a mode.
 
 - **To restore the default:** pick "Approve for me" once in an empty composer.
   Fresh chats then start in it again.
@@ -134,14 +142,10 @@ and no setting to turn this off (tested with `openai.chatgpt` 26.1117).
 
 ## Expected lifetime
 
-The Claude Code hook is a workaround. It becomes unnecessary once Claude Code
-offers a session-scoped `/model` and `/effort` that doesn't write to the user
-settings, or a setting to turn that persistence off. As of 2026-11, related
-requests are closed as not planned and [#86873](https://github.com/anthropics/claude-code/issues/86873)
-is still open. Check those before installing. Removal is two steps: delete the
-hook entries, then delete the script. The Claude Code permission setting and
-the Codex part are plain configuration and stay valid as long as those keys
-exist.
+The hook becomes unnecessary once the graphical Claude Code panel in VS Code
+can change both model and effort for one chat without updating the defaults,
+or offers a setting to turn off persistence. To remove the hook, delete its
+entries from `settings.json`, then delete the script.
 
 ## More
 
