@@ -2,6 +2,13 @@
 
 Semantic versioning.
 
+## 0.2.1 - 2026-12-02
+
+- README: clarified when the VS Code reset is needed; terminal `/model`
+  effort report (#86873) now closed as fixed.
+- Decision log: Claude Code's own `settings.json` save race (#93742) fixed
+  in 2.1.323.
+
 ## 0.2.0 - 2026-11-23
 
 - Permission mode: Claude Code via the VS Code setting

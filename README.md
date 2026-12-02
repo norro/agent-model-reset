@@ -1,4 +1,4 @@
-# agent-model-reset - v0.2.0
+# agent-model-reset - v0.2.1
 
 Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
@@ -31,7 +31,8 @@ In the terminal, Anthropic documents `s` in the `/model` picker and `/effort`
 slider for session-only changes.
 [Model configuration](https://code.claude.com/docs/en/model-config#adjust-effort-level)
 
-The older report about `/model` saving effort despite `s` is still open.
+The older report about `/model` saving effort despite `s` was closed as
+fixed in 2026-11. None of this changes the graphical VS Code picker.
 Requests for session scope by default or a flag for the typed command were
 closed as not planned.
 [#86873](https://github.com/anthropics/claude-code/issues/86873),

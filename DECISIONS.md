@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-02 - Race limitation: Claude Code's own save fixed upstream
+
+Claude Code's stale-snapshot rewrite of `settings.json`
+([#93742](https://github.com/anthropics/claude-code/issues/93742)) was
+closed as fixed in 2.1.323. The script's own read-modify-write window stays
+as described in the 2026-11-23 entry, and still isn't worth file locking.
+
+**Why:** The 2026-11-23 entry cited #93742 as Claude Code having the same
+race. That no longer holds for Claude Code 2.1.323 and later.
+
 ## 2026-11-23 - Permission mode via settings, no hook
 
 Claude Code starts new conversations in the mode from the VS Code setting
@@ -93,7 +103,7 @@ write `modelSettings`.
 
 The hook keeps in-session switching fully working.
 
-## 2026-11-23 - Known limitation: read-modify-write race
+## 2026-11-23 - Known limitation: read-modify-write race (superseded by 2026-12-02)
 
 The script reads `settings.json`, changes it and writes the whole file back.
 If another process writes to the file in the same moment (Claude Code itself,
