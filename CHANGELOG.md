@@ -2,6 +2,13 @@
 
 Semantic versioning.
 
+## 0.2.2 - 2026-12-14
+
+- README: tested with Claude Code 2.1.346 (hook verified: a new session
+  starts on the default model after a model switch). Documented that a typed
+  `/model <name>` in the VS Code panel is now saved as default (2.1.345).
+- Decision log: upstream status check for Claude Code 2.1.331-2.1.346.
+
 ## 0.2.1 - 2026-12-02
 
 - README: clarified when the VS Code reset is needed; terminal `/model`

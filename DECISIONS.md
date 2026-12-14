@@ -2,6 +2,20 @@
 
 Newest first.
 
+## 2026-12-14 - Hook stays unchanged after Claude Code 2.1.346
+
+Checked Claude Code 2.1.331-2.1.346: the VS Code panel still saves model and
+effort picks as defaults, and no setting turns that off. 2.1.345 made a typed
+`/model <name>` in the panel save too, so the hook matters more. 2.1.341
+fixed Claude Code undoing another program's edit to `settings.json`. A new
+report ([#114352](https://github.com/anthropics/claude-code/issues/114352))
+says the panel keeps an account-wide model pick server-side that overrides
+`settings.json`; it did not reproduce here (new session started on the
+default after a switch).
+
+**Why:** No upstream change replaces the hook, and the one open report
+contradicts the verified behavior. Codex was not retested on 26.1209.
+
 ## 2026-12-02 - Race limitation: Claude Code's own save fixed upstream
 
 Claude Code's stale-snapshot rewrite of `settings.json`

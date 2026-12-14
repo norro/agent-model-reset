@@ -1,4 +1,4 @@
-# agent-model-reset - v0.2.1
+# agent-model-reset - v0.2.2
 
 Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
@@ -12,7 +12,7 @@ silently become the new default.
   (see below).
 
 **Scope: VS Code only.** I built and tested this only with the Claude Code
-and Codex extensions for VS Code (Claude Code 2.1.330, Codex `openai.chatgpt`
+and Codex extensions for VS Code (Claude Code 2.1.346, Codex `openai.chatgpt`
 26.1117, Node 26, Windows 11). I have not tested the standalone clients: the
 Claude Code terminal CLI and desktop app, or the Codex CLI and app.
 
@@ -72,6 +72,8 @@ closed as not planned.
   keeps the resumed session's model.
 - **A new session may briefly show the old model** for about a second at
   start, then switches to the default.
+- **A typed `/model <name>` in the panel is saved as the default too**
+  (since Claude Code 2.1.345). The reset reverts it like any other pick.
 - **Defaults live in the script.** Picks made with `/model` and `/effort` are
   reverted on purpose.
 - **The reset replaces `modelSettings` as a whole.** Effort entries for models
