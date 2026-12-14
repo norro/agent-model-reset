@@ -2,6 +2,12 @@
 
 Semantic versioning.
 
+## 0.2.3 - 2026-12-14
+
+- README: corrected 0.2.2. A typed `/model <name>` in the VS Code panel is
+  not reset before the next new session; documented as a known gap with a
+  workaround.
+
 ## 0.2.2 - 2026-12-14
 
 - README: tested with Claude Code 2.1.346 (hook verified: a new session

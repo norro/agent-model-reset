@@ -1,4 +1,4 @@
-# agent-model-reset - v0.2.2
+# agent-model-reset - v0.2.3
 
 Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
@@ -72,8 +72,13 @@ closed as not planned.
   keeps the resumed session's model.
 - **A new session may briefly show the old model** for about a second at
   start, then switches to the default.
-- **A typed `/model <name>` in the panel is saved as the default too**
-  (since Claude Code 2.1.345). The reset reverts it like any other pick.
+- **Known gap: a typed `/model <name>` in the panel.** Since Claude Code
+  2.1.345 it is saved as the default ("saved as your default for new
+  sessions"), but in testing with 2.1.346 no ConfigChange reset followed:
+  `settings.json` kept the pick, and the next new session started on it.
+  The file was back on the default afterwards. Workaround: type your
+  default model again before opening a new session. The model button was
+  last verified with 2.1.330.
 - **Defaults live in the script.** Picks made with `/model` and `/effort` are
   reverted on purpose.
 - **The reset replaces `modelSettings` as a whole.** Effort entries for models

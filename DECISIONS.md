@@ -2,7 +2,20 @@
 
 Newest first.
 
-## 2026-12-14 - Hook stays unchanged after Claude Code 2.1.346
+## 2026-12-14 - Typed /model in the panel: documented gap, no fix yet
+
+Retest on Claude Code 2.1.346: after a typed `/model sonnet` in the VS Code
+panel, `settings.json` kept `sonnet` with no ConfigChange reset, and a new
+session opened next started on Sonnet. The file was on the default again
+shortly after. Documented as a known gap with a workaround instead of
+changing the script.
+
+**Why:** The cause is not confirmed. Likely candidates: Claude Code fires no
+ConfigChange for its own save, and the SessionStart reset runs after the new
+session has read its model; or a second, account-side store (#114352). A
+script change should wait until one of them is confirmed.
+
+## 2026-12-14 - Hook stays unchanged after Claude Code 2.1.346 (partly superseded by the entry above)
 
 Checked Claude Code 2.1.331-2.1.346: the VS Code panel still saves model and
 effort picks as defaults, and no setting turns that off. 2.1.345 made a typed
@@ -15,6 +28,8 @@ default after a switch).
 
 **Why:** No upstream change replaces the hook, and the one open report
 contradicts the verified behavior. Codex was not retested on 26.1209.
+The claim that the hook reverts a typed `/model` was wrong; see the entry
+above.
 
 ## 2026-12-02 - Race limitation: Claude Code's own save fixed upstream
 
