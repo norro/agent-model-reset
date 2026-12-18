@@ -1,4 +1,4 @@
-# agent-model-reset - v0.2.3
+# agent-model-reset - v0.3.0
 
 Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
@@ -10,11 +10,15 @@ silently become the new default.
 - **Codex (VS Code):** needs only the right config. Model and effort picks are
   already per chat. Permission-mode picks are not, and no config fixes that
   (see below).
+- **Antigravity CLI (`agy`):** `--agy` runs the same script as an Antigravity
+  hook to restore `model` and `agentMode` in `~/.gemini/antigravity-cli/settings.json`.
+  The Antigravity desktop app keeps model picks in internal app state (not
+  hook-resettable).
 
-**Scope: VS Code only.** I built and tested this only with the Claude Code
-and Codex extensions for VS Code (Claude Code 2.1.346, Codex `openai.chatgpt`
-26.1117, Node 26, Windows 11). I have not tested the standalone clients: the
-Claude Code terminal CLI and desktop app, or the Codex CLI and app.
+**Scope:** Claude Code and Codex were tested as VS Code extensions (Claude Code
+2.1.346, Codex `openai.chatgpt` 26.1117, Node 26, Windows 11). Antigravity CLI
+was tested with `agy` 1.6.0 on Linux. Other standalone clients (Claude Code
+CLI/desktop, Codex CLI/app, Antigravity IDE extensions) are untested.
 
 ## Claude Code
 
@@ -42,7 +46,7 @@ closed as not planned.
 ### Install
 
 1. Copy [reset-model-defaults.mjs](reset-model-defaults.mjs) to
-   `~/.claude/hooks/` and set your `DEFAULTS` at the top of the file.
+   `~/.claude/hooks/` and set your `CLAUDE_DEFAULTS` at the top of the file.
 2. Merge this into `~/.claude/settings.json`, using the script's absolute
    path (forward slashes also work on Windows):
 
@@ -82,9 +86,9 @@ closed as not planned.
 - **Defaults live in the script.** Picks made with `/model` and `/effort` are
   reverted on purpose.
 - **The reset replaces `modelSettings` as a whole.** Effort entries for models
-  not in `DEFAULTS` are dropped.
+  not in `CLAUDE_DEFAULTS` are dropped.
 - **Model IDs change.** Effort is stored per full model ID (e.g.
-  `claude-opus-5-5`). When a new model ships, add its ID to `DEFAULTS`.
+  `claude-opus-5-5`). When a new model ships, add its ID to `CLAUDE_DEFAULTS`.
 - **Formatting is not preserved.** When the script writes, `settings.json` is
   re-serialized with 2-space indentation. It writes only when something
   differs.
@@ -148,12 +152,76 @@ extension still writes the host preference when you pick a mode.
   lives in the extension's VS Code state, which a script can't reliably edit
   while VS Code runs.
 
+## Antigravity CLI (`agy`)
+
+### Why
+
+In `agy` (tested on 1.6.0), interactive `/model` and `/effort` commands in the
+TUI write `"model": "<Display Name (Effort)>"` (for example
+`"Gemini 4 Hydrogen (High)"`) into `~/.gemini/antigravity-cli/settings.json`,
+carrying the change over to new sessions.
+
+For planned one-off runs from the shell, no hook is needed: `agy` supports
+session-only flags `--model`, `--effort`, `--mode`, and `--settings`
+("Settings for this session only, never saved").
+
+### Install
+
+1. Copy [reset-model-defaults.mjs](reset-model-defaults.mjs) to
+   `~/.gemini/config/hooks/` and set `AGY_DEFAULTS` at the top of the file.
+2. Merge this into `~/.gemini/config/hooks.json`, using the script's absolute
+   path:
+
+   ```json
+   {
+     "reset-agy-defaults": {
+       "Stop": [
+         {
+           "type": "command",
+           "command": "node \"/home/you/.gemini/config/hooks/reset-model-defaults.mjs\" --agy",
+           "timeout": 10
+         }
+       ],
+       "SessionStart": [
+         {
+           "type": "command",
+           "command": "node \"/home/you/.gemini/config/hooks/reset-model-defaults.mjs\" --agy",
+           "timeout": 10
+         }
+       ]
+     }
+   }
+   ```
+
+### How it behaves
+
+- **No `ConfigChange` or `SessionEnd` hook in Antigravity.** `Stop` resets
+  `~/.gemini/antigravity-cli/settings.json` at the end of every turn, and
+  `SessionStart` acts as a fallback.
+- **Known timing gap if you quit right after `/model`:** `SessionStart` fires
+  after `agy` has already read `settings.json` for the new session. If you
+  change `/model` in the TUI and `/quit` immediately without running a turn, the
+  next session still starts on that pick while `SessionStart` resets the file
+  for the session after it.
+- **Only touches the CLI.** Global `~/.gemini/config/hooks.json` also fires
+  for the Antigravity desktop app. The script inspects `transcriptPath` from
+  stdin and skips resetting if the event did not come from `antigravity-cli`.
+- **Antigravity desktop app:** stores model and thinking selection in internal
+  app state (`antigravity_state.pbtxt`), not in an open JSON config, so a
+  hook cannot reliably reset it (same limitation as Codex's permission mode).
+
 ## Expected lifetime
 
-The hook becomes unnecessary once the graphical Claude Code panel in VS Code
-can change both model and effort for one chat without updating the defaults,
-or offers a setting to turn off persistence. To remove the hook, delete its
-entries from `settings.json`, then delete the script.
+The Claude Code hook becomes unnecessary once the graphical Claude Code panel in
+VS Code can change both model and effort for one chat without updating the
+defaults, or offers a setting to turn off persistence. To remove it, delete its
+entries from `~/.claude/settings.json`, then delete the script.
+
+The Antigravity hook becomes unnecessary once interactive `/model` and `/effort`
+commands in the `agy` TUI support session-only scope (like `--model`,
+`--effort`, and `--mode` on the command line). To uninstall it, remove the
+`reset-agy-defaults` entry from `~/.gemini/config/hooks.json` before removing
+the copied script.
 
 ## More
 

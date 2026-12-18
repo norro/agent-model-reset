@@ -2,6 +2,25 @@
 
 Newest first.
 
+## 2026-12-18 - Add Antigravity CLI (`agy`) support via `--agy` flag
+
+Extended `reset-model-defaults.mjs` with `--agy` instead of adding a second
+script, hooked into `~/.gemini/config/hooks.json` on `Stop` and
+`SessionStart`.
+
+**Why:** Keeps the repo's "one Node ESM script, no dependencies" rule intact
+while remaining backwards-compatible for Claude Code callers. Antigravity hooks
+only support `SessionStart`, `PreInvocation`, `PostInvocation`, `PreToolUse`,
+`PostToolUse`, and `Stop` (no `ConfigChange` or `SessionEnd`), so `Stop` does
+the main work after each turn and `SessionStart` serves as fallback. Checking
+`transcriptPath` for `antigravity-cli` avoids touching CLI settings when global
+hooks fire from the Antigravity desktop app.
+**Known limitation:** `SessionStart` runs after `agy` has already loaded
+`settings.json`, so quitting immediately after `/model` without running a turn
+leaves the next session on the temporary pick before resetting the file. The
+Antigravity desktop app keeps model picks in internal protobuf/app state
+(`antigravity_state.pbtxt`), which a hook cannot reliably reset.
+
 ## 2026-12-14 - Typed /model in the panel: documented gap, no fix yet
 
 Retest on Claude Code 2.1.346: after a typed `/model sonnet` in the VS Code

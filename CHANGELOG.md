@@ -2,6 +2,16 @@
 
 Semantic versioning.
 
+## 0.3.0 - 2026-12-18
+
+- Added Antigravity CLI (`agy`) support via `--agy` in
+  `reset-model-defaults.mjs` (`Stop` + `SessionStart` in
+  `~/.gemini/config/hooks.json`), restoring `model` and `agentMode` in
+  `~/.gemini/antigravity-cli/settings.json`.
+- README and decision log: documented `agy` session-only flags, `SessionStart`
+  timing gap, `transcriptPath` guard, and why the Antigravity desktop app is
+  not hook-resettable.
+
 ## 0.2.3 - 2026-12-14
 
 - README: corrected 0.2.2. A typed `/model <name>` in the VS Code panel is
