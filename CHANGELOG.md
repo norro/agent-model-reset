@@ -2,6 +2,13 @@
 
 Semantic versioning.
 
+## [Unreleased]
+
+## 0.3.1 - 2026-12-23
+
+- Update the default effort entries to Claude Opus and Sonnet 5.6 / medium,
+  and the Antigravity CLI default to Gemini Helium / medium.
+
 ## 0.3.0 - 2026-12-18
 
 - Added Antigravity CLI (`agy`) support via `--agy` in

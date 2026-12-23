@@ -10,13 +10,13 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 const CLAUDE_DEFAULTS = {
   model: "opus",
   modelSettings: {
-    "claude-opus-5-5": { effortLevel: "medium" },
-    "claude-sonnet-5-5": { effortLevel: "medium" },
+    "claude-opus-5-6": { effortLevel: "medium" },
+    "claude-sonnet-5-6": { effortLevel: "medium" },
   },
 };
 
 const AGY_DEFAULTS = {
-  model: "Gemini 4 Hydrogen (Medium)",
+  model: "Gemini Helium (Medium)",
   agentMode: "accept-edits",
 };
 

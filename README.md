@@ -1,4 +1,4 @@
-# agent-model-reset - v0.3.0
+# agent-model-reset - v0.3.1
 
 Your coding agent's default model, effort and permission mode should stay the
 default. A switch for one hard task should last one session or chat, not
@@ -88,7 +88,7 @@ closed as not planned.
 - **The reset replaces `modelSettings` as a whole.** Effort entries for models
   not in `CLAUDE_DEFAULTS` are dropped.
 - **Model IDs change.** Effort is stored per full model ID (e.g.
-  `claude-opus-5-5`). When a new model ships, add its ID to `CLAUDE_DEFAULTS`.
+  `claude-opus-5-6`). When a new model ships, add its ID to `CLAUDE_DEFAULTS`.
 - **Formatting is not preserved.** When the script writes, `settings.json` is
   re-serialized with 2-space indentation. It writes only when something
   differs.
@@ -158,7 +158,7 @@ extension still writes the host preference when you pick a mode.
 
 In `agy` (tested on 1.6.0), interactive `/model` and `/effort` commands in the
 TUI write `"model": "<Display Name (Effort)>"` (for example
-`"Gemini 4 Hydrogen (High)"`) into `~/.gemini/antigravity-cli/settings.json`,
+`"Gemini Helium (High)"`) into `~/.gemini/antigravity-cli/settings.json`,
 carrying the change over to new sessions.
 
 For planned one-off runs from the shell, no hook is needed: `agy` supports
